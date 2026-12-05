@@ -3,10 +3,7 @@
   "services": {
     "client": {
       "root": "client",
-      "framework": "vite",
-      "bindings": [
-        { "type": "service", "service": "inventory", "format": "url", "env": "INVENTORY_URL" }
-        ]
+      "framework": "vite"
     },
     "server": {
       "root": "server",
