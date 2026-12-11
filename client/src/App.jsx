@@ -8,6 +8,7 @@ export default function App() {
   const [question, setQuestion] = useState(null);
   const [picked, setPicked] = useState(null);
   const [score, setScore] = useState(0);
+  const [bestScore, setBestScore] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -41,13 +42,22 @@ export default function App() {
 
   function pick(option) {
     setPicked(option);
-    if (option === question.answer) setScore((s) => s + 1);
+    if (option === question.answer) {
+      setScore((s) => {
+        const newScore = s + 1;
+        setBestScore((b) => Math.max(b, newScore));
+        return newScore;
+      });
+    } else {
+      setBestScore((b) => Math.max(b, score));
+    }
   }
 
   return (
     <main className="app">
       <header>
         <h1>AI Trivia</h1>
+        <span className="best-score">Best Score: {bestScore}</span>
         <span className="score">Score: {score}</span>
       </header>
 
@@ -63,7 +73,7 @@ export default function App() {
       <PhotoRound onSubmit={askPhoto} loading={loading} />
 
       {error && <p className="error">{error}</p>}
-      {question && <QuestionCard data={question} picked={picked} onPick={pick} />}
+      {question && <QuestionCard data={question} picked={picked} onPick={pick} bestScore={bestScore} />}
     </main>
   );
 }

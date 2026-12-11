@@ -3,8 +3,8 @@ import { MODEL, ai } from '../gemini.js';
 
 const router = express.Router();
 
-const PROMPT = `You are a trivia question generator. Look at the image and write ONE fun multiple choice trivia question about it. Reply as JSON with this exact shape: 
-{"question": string, "options": [string, string, string, string], "answer": string}
+const PROMPT = `You are a trivia question generator. Look at the image and write ONE fun multiple choice trivia question about it, including a fun fact about the answer. Reply as JSON with this exact shape: 
+{"question": string, "options": [string, string, string, string], "answer": string, "funFact": string}
 The "answer" must be exactly one of the four options. No preamble and no markdown.`;
 
 router.post('/', async (req, res) => {

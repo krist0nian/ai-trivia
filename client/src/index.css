@@ -131,10 +131,44 @@ button:disabled {
   margin-top: 8px;
 }
 
+.card-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.best-score {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
 .question {
   margin: 0 0 18px;
   font-size: 20px;
   line-height: 1.4;
+}
+
+.hint-button {
+  margin-bottom: 16px;
+}
+
+.hint {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: rgba(108, 99, 255, 0.1);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  line-height: 1.5;
+}
+
+.hint strong {
+  color: var(--accent);
+  font-size: 20px;
 }
 
 .options {
@@ -161,6 +195,22 @@ button:disabled {
 .result {
   margin: 16px 0 0;
   font-weight: 600;
+}
+
+.fun-fact {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: rgba(108, 99, 255, 0.1);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.fun-fact strong {
+  color: var(--accent);
+  font-size: 20px;
 }
 
 .error {
